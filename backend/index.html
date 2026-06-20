@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestureFly - Hand Controlled Virtual Drone</title>
+    <!-- Google Fonts: Orbitron for futuristic HUD, Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js Library CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Three.js Canvas Container -->
+    <div id="canvas-container"></div>
+    <!-- Futuristic HUD Overlay -->
+    <div id="hud-overlay" class="hud-container">
+        <!-- Header / Logo -->
+        <header class="hud-header">
+            <h1 class="hud-title">GESTURE<span>FLY</span></h1>
+            <div id="connection-indicator" class="connection-status disconnected">
+                <span class="status-dot"></span>
+                <span id="connection-text">DISCONNECTED</span>
+            </div>
+        </header>
+        <!-- Main HUD Panel -->
+        <div class="hud-main">
+            <!-- Left Side: Controls & Telemetry -->
+            <div class="hud-panel left-panel">
+                <div class="panel-section">
+                    <h2>TELEMETRY</h2>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-item">
+                            <span class="label">ALTITUDE</span>
+                            <span class="value" id="telemetry-alt">0.0m</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="label">SPEED</span>
+                            <span class="value" id="telemetry-speed">1.0x</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="label">PITCH</span>
+                            <span class="value" id="telemetry-pitch">0°</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="label">ROLL</span>
+                            <span class="value" id="telemetry-roll">0°</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="label">YAW</span>
+                            <span class="value" id="telemetry-yaw">0°</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="label">FPS</span>
+                            <span class="value" id="telemetry-fps">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-section">
+                    <h2>FLIGHT STATE</h2>
+                    <div id="flight-state" class="state-badge state-grounded">GROUNDED</div>
+                </div>
+            </div>
+            <!-- Center: Target Reticle / Pitch Ladder -->
+            <div class="hud-reticle">
+                <div class="reticle-circle"></div>
+                <div class="pitch-ladder">
+                    <div class="ladder-line positive">+10</div>
+                    <div class="ladder-line zero">---</div>
+                    <div class="ladder-line negative">-10</div>
+                </div>
+            </div>
+            <!-- Right Side: Gesture Commands & Video Status -->
+            <div class="hud-panel right-panel">
+                <div class="panel-section">
+                    <h2>ACTIVE GESTURE</h2>
+                    <div id="gesture-display" class="gesture-value">HOVER</div>
+                    <div class="confidence-container">
+                        <span class="label">CONFIDENCE</span>
+                        <div class="progress-bar-bg">
+                            <div id="confidence-bar" class="progress-bar" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-section instructions-section">
+                    <h2>CONTROL GUIDE</h2>
+                    <div class="instructions-list">
+                        <div class="control-row">
+                            <span class="key-cap">Open Palm</span>
+                            <span class="action-desc">TAKE_OFF</span>
+                        </div>
+                        <div class="control-row">
+                            <span class="key-cap">Closed Fist</span>
+                            <span class="action-desc">HOVER / STOP</span>
+                        </div>
+                        <div class="control-row">
+                            <span class="key-cap">Raise Palm</span>
+                            <span class="action-desc">MOVE_UP</span>
+                        </div>
+                        <div class="control-row">
+                            <span class="key-cap">Lower Palm</span>
+                            <span class="action-desc">MOVE_DOWN</span>
+                        </div>
+                        <div class="control-row">
+                            <span class="key-cap">Tilt Palm L/R</span>
+                            <span class="action-desc">TURN L / R</span>
+                        </div>
+                        <div class="control-row">
+                            <span class="key-cap">Thumbs Up</span>
+                            <span class="action-desc">SPEED_UP</span>
+                        </div>
+                        <div class="control-row">
+                            <span class="key-cap">2x Open Palms</span>
+                            <span class="action-desc">FORWARD</span>
+                        </div>
+                        <div class="control-row">
+                            <span class="key-cap">2x Fists</span>
+                            <span class="action-desc">LAND</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer / Keyboard instructions -->
+        <footer class="hud-footer">
+            <p>KEYBOARD FALLBACK: <span>W/S</span> Forward/Back | <span>A/D</span> Left/Right | <span>Space/Shift</span> Up/Down | <span>Q/E</span> Rotate Yaw</p>
+        </footer>
+    </div>
+    <!-- Frontend scripts loaded in execution order -->
+    <script src="scene.js"></script>
+    <script src="drone.js"></script>
+    <script src="websocket.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

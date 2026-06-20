@@ -1,0 +1,408 @@
+/*
+GestureFly - Stylesheet
+Sleek, sci-fi, glassmorphic HUD styling with responsive flex layout and CSS glowing effects.
+*/
+
+:root {
+    --primary-cyan: #00f2fe;
+    --primary-blue: #4facfe;
+    --neon-green: #39ff14;
+    --neon-red: #ff073a;
+    --neon-orange: #ff9900;
+    --bg-dark: rgba(10, 20, 38, 0.5);
+    --border-glow: rgba(0, 242, 254, 0.25);
+    --font-hud: 'Orbitron', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #020208;
+    color: #ffffff;
+    font-family: var(--font-sans);
+}
+
+/* Three.js Canvas */
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* HUD Overlay Container */
+.hud-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; /* Allows user to drag scene if controls added later */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* HUD Header styling */
+.hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: auto;
+}
+
+.hud-title {
+    font-family: var(--font-hud);
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--primary-cyan), var(--primary-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+}
+
+.hud-title span {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+}
+
+/* Connection indicator */
+.connection-status {
+    display: flex;
+    align-items: center;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-glow);
+    padding: 8px 16px;
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-hud);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 10px;
+    display: inline-block;
+}
+
+.connection-status.connected .status-dot {
+    background-color: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green);
+}
+
+.connection-status.connected {
+    color: var(--neon-green);
+    border-color: rgba(57, 255, 20, 0.4);
+}
+
+.connection-status.disconnected .status-dot {
+    background-color: var(--neon-red);
+    box-shadow: 0 0 8px var(--neon-red);
+    animation: blink 1.5s infinite;
+}
+
+.connection-status.disconnected {
+    color: var(--neon-red);
+    border-color: rgba(255, 7, 58, 0.4);
+}
+
+/* Main HUD panel layout */
+.hud-main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+/* Glassmorphism panels */
+.hud-panel {
+    width: 280px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-glow);
+    border-radius: 8px;
+    padding: 20px;
+    backdrop-filter: blur(10px) saturate(180%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    pointer-events: auto;
+}
+
+.panel-section h2 {
+    font-family: var(--font-hud);
+    font-size: 0.9rem;
+    color: var(--primary-cyan);
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--primary-cyan);
+    padding-left: 8px;
+    text-shadow: 0 0 5px rgba(0, 242, 254, 0.3);
+}
+
+/* Telemetry display */
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.telemetry-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.telemetry-item .label {
+    font-size: 0.65rem;
+    color: #8892b0;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.telemetry-item .value {
+    font-family: var(--font-hud);
+    font-size: 1.1rem;
+    color: #e6f1ff;
+}
+
+/* Flight states */
+.state-badge {
+    text-align: center;
+    font-family: var(--font-hud);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 10px;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    border: 1px solid transparent;
+}
+
+.state-grounded {
+    background: rgba(255, 7, 58, 0.1);
+    color: var(--neon-red);
+    border-color: rgba(255, 7, 58, 0.3);
+    text-shadow: 0 0 10px rgba(255, 7, 58, 0.3);
+}
+
+.state-flying {
+    background: rgba(0, 242, 254, 0.1);
+    color: var(--primary-cyan);
+    border-color: rgba(0, 242, 254, 0.3);
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.state-landing {
+    background: rgba(255, 153, 0, 0.1);
+    color: var(--neon-orange);
+    border-color: rgba(255, 153, 0, 0.3);
+    text-shadow: 0 0 10px rgba(255, 153, 0, 0.3);
+}
+
+/* Reticle styling (middle of HUD) */
+.hud-reticle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.65;
+}
+
+.reticle-circle {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--primary-cyan);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.reticle-circle::before, .reticle-circle::after {
+    content: '';
+    position: absolute;
+    background: var(--primary-cyan);
+}
+
+/* horizontal crosshair ticks */
+.reticle-circle::before {
+    width: 14px;
+    height: 2px;
+    top: 50%;
+    left: -20px;
+    margin-top: -1px;
+}
+.reticle-circle::after {
+    width: 14px;
+    height: 2px;
+    top: 50%;
+    right: -20px;
+    margin-top: -1px;
+}
+
+.pitch-ladder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 15px;
+    font-family: var(--font-hud);
+    font-size: 0.7rem;
+    color: var(--primary-cyan);
+    letter-spacing: 1px;
+}
+
+.ladder-line {
+    opacity: 0.5;
+}
+
+/* Right Panel: Gesture Commands and guide */
+.gesture-value {
+    font-family: var(--font-hud);
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--neon-green);
+    text-shadow: 0 0 12px rgba(57, 255, 20, 0.5);
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: 1px;
+    background: rgba(57, 255, 20, 0.05);
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(57, 255, 20, 0.1);
+}
+
+.confidence-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.confidence-container .label {
+    font-size: 0.6rem;
+    color: #8892b0;
+    letter-spacing: 0.5px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-blue), var(--primary-cyan));
+    box-shadow: 0 0 5px var(--primary-cyan);
+    transition: width 0.15s ease-out;
+}
+
+/* Control guide lists */
+.instructions-section {
+    max-height: 250px;
+    display: flex;
+    flex-direction: column;
+}
+
+.instructions-list {
+    overflow-y: auto;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+}
+
+/* Custom scrollbar for control guide list */
+.instructions-list::-webkit-scrollbar {
+    width: 3px;
+}
+.instructions-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+.instructions-list::-webkit-scrollbar-thumb {
+    background: var(--primary-cyan);
+    border-radius: 2px;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 4px;
+}
+
+.key-cap {
+    color: #e6f1ff;
+    font-weight: 600;
+}
+
+.action-desc {
+    font-family: var(--font-hud);
+    color: var(--primary-cyan);
+    font-size: 0.65rem;
+}
+
+/* HUD Footer */
+.hud-footer {
+    display: flex;
+    justify-content: center;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-glow);
+    border-radius: 4px;
+    padding: 10px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    font-size: 0.8rem;
+    color: #8892b0;
+    pointer-events: auto;
+    text-align: center;
+}
+
+.hud-footer p span {
+    color: var(--primary-cyan);
+    font-weight: 600;
+}
+
+/* Blinking animation for disconnected indicator */
+@keyframes blink {
+    0% { opacity: 1.0; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1.0; }
+}
+
+/* Responsive adjustments */
+@media (max-height: 600px) {
+    .hud-main {
+        margin: 5px 0;
+    }
+    .hud-panel {
+        padding: 10px;
+        width: 240px;
+        gap: 10px;
+    }
+    .instructions-section {
+        display: none; /* Hide control list on small screens to save space */
+    }
+}
