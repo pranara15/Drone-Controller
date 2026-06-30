@@ -50,15 +50,17 @@ gesture-drone-control/
 
 ## Installation & Setup Guide
 
-Ensure you have **Python 3.11+** installed on your system.
+Ensure you have **Python 3.11 or 3.12** installed on your system.
 
 ### Step 1: Clone or Copy Project Files
 Place all generated project files into a folder named `gesture-drone-control`.
 
 ### Step 2: Set Up Python Backend
-1. Open your terminal or Command Prompt and navigate to the project directory:
+1. Find the directory of gesture-drone-control and Open your terminal or Command Prompt and navigate to the project directory:
    ```bash
-   cd C:\Users\Pranav Ram\.gemini\antigravity\scratch\gesture-drone-control
+   dir gesture-drone-control
+   ```
+   cd C:\Users\Pranav Ram\OneDrive\Desktop\Projects\gesture-drone-control
    ```
 2. Create a virtual environment:
    ```bash
@@ -144,9 +146,15 @@ You can bypass gesture tracking at any time by pressing keys on your keyboard:
 
 ## Troubleshooting
 
+- **AttributeError: module 'mediapipe' has no attribute 'solutions'**:
+  This happens because newer MediaPipe releases (v0.10.35+) have deprecated and removed the legacy Solutions API (`mp.solutions.hands`). The project requires `mediapipe==0.10.14` to retain this API. If you run into this, make sure your virtual environment is activated and run:
+  ```bash
+  pip install mediapipe==0.10.14
+  ```
 - **Camera fails to launch**:
   Ensure no other app (Zoom, Teams, etc.) is currently using your webcam. You can adjust the camera device index in `backend/config.py` (`CAMERA_INDEX = 1` if using an external webcam).
 - **FastAPI / WebSocket error**:
   Check if port `8000` is already in use by another local application. If so, change `WS_PORT` in `backend/config.py` and `wsUrl` in `frontend/app.js` to an open port (e.g. `8081`).
 - **MediaPipe package installation error**:
-  Ensure you are using Python 3.11+. On Windows, some packages require the C++ Build Tools installed. Alternatively, upgrade pip: `python -m pip install --upgrade pip` and retry.
+  Ensure you are using a supported Python version (3.11 or 3.12). On Windows, some packages require the C++ Build Tools installed. Alternatively, upgrade pip: `python -m pip install --upgrade pip` and retry.
+
