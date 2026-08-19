@@ -1,4 +1,4 @@
-# GestureFly 🛸
+# GestureFly 
 
 Real-Time Hand Gesture Controlled Virtual Drone using OpenCV, MediaPipe, Python, WebSockets, and Three.js.
 
@@ -8,14 +8,14 @@ GestureFly is a production-quality, responsive 3D web application where users ca
 
 ## Features
 
-- 🖐 **Real-time Hand Tracking**: Powered by MediaPipe Hands for high-precision, low-latency landmark tracking.
-- 📐 **ML-Free Classifier**: Geometric heuristics perform gesture classification without needing training data or heavy model files.
-- 🧵 **Multi-Threaded Architecture**: Isolates computer vision loops from WebSocket networking to ensure high framerates (60+ FPS web visualizer, 30 FPS camera tracker).
-- 🚀 **Three.js Simulation**: Realistically animated 3D quadcopter model constructed from primitives, with shadows, glowing collision LEDs, and rotor dynamics.
-- 🌪 **Realistic Aerodynamics**: Drone tilts dynamically into translations (pitch/roll), has physical inertia (acceleration/drag), and features hover bobbing.
-- 📟 **Futuristic HUD Dashboard**: Cockpit overlay showing real-time telemetry (Altitude, Pitch, Roll, Yaw, Speed, active FPS, and gesture confidence indicators).
-- ⌨ **Keyboard Override Fallback**: Standard WASD + Space/Shift + Q/E controls for testing when a webcam is unavailable.
-- 🔌 **Self-Healing Connection**: Reconnects to backend server automatically if connection is lost.
+- **Real-time Hand Tracking**: Powered by MediaPipe Hands for high-precision, low-latency landmark tracking.
+-  **ML-Free Classifier**: Geometric heuristics perform gesture classification without needing training data or heavy model files.
+-  **Multi-Threaded Architecture**: Isolates computer vision loops from WebSocket networking to ensure high framerates (60+ FPS web visualizer, 30 FPS camera tracker).
+-  **Three.js Simulation**: Realistically animated 3D quadcopter model constructed from primitives, with shadows, glowing collision LEDs, and rotor dynamics.
+-  **Realistic Aerodynamics**: Drone tilts dynamically into translations (pitch/roll), has physical inertia (acceleration/drag), and features hover bobbing.
+-  **Futuristic HUD Dashboard**: Cockpit overlay showing real-time telemetry (Altitude, Pitch, Roll, Yaw, Speed, active FPS, and gesture confidence indicators).
+-  **Keyboard Override Fallback**: Standard WASD + Space/Shift + Q/E controls for testing when a webcam is unavailable.
+-  **Self-Healing Connection**: Reconnects to backend server automatically if connection is lost.
 
 ---
 
